@@ -104,10 +104,9 @@
 
 <div class="role"><b>Coolbitx — Senior Blockchain Developer</b><span>Mar 2020 – Mar 2023</span></div>
 <ul>
-  <li>Built near-real-time contract monitoring and an on-chain data ETL into <b>BigQuery</b> (OLAP preprocessing on Kubernetes + GCP Pub/Sub).</li>
-  <li>Led the SOA-to-microservices migration of a high-availability multi-chain API platform: API proxy and per-chain node services (Golang/Gin) containerized on GKE and Cloud Run, communicating over gRPC, Terraform IaC; serving BTC, BCH, LTC, XRP, TRON, Cosmos and Polkadot on self-hosted nodes, other chains via third-party node APIs; secure cold-wallet authentication APIs (AWS Lambda + CloudHSM).</li>
-  <li>Built the platform's <b>observability and on-call workflow</b>: <b>Prometheus</b> metrics and <b>Loki</b> logs surfaced in <b>Grafana</b>, with <b>PagerDuty</b> alerting that escalates when the first-line responder does not acknowledge.</li>
-  <li>Built the soft-wallet home screen of the <b>React Native</b> wallet app; built internal operations consoles (<b>React</b>) end to end with their APIs.</li>
+  <li><span class="lead">Scope:</span> led a 4-engineer team migrating the multi-chain API platform behind the hardware-wallet app (about 3,000 daily active users) from SOA to microservices. Designed the service split, the monitoring architecture and the alert rules; built the BTC, BCH and Omni routes and failover logic of the <b>Go/Gin</b> API proxy, most of the <b>GraphQL</b> endpoint's transaction submission, and the contract-event listener.</li>
+  <li><span class="lead">Platform:</span> API proxy and per-chain node services on GKE and Cloud Run, <b>gRPC</b> between services, Terraform IaC; BTC, BCH, LTC, XRP, TRON, Cosmos and Polkadot on self-hosted nodes, other chains via third-party node APIs; signed transactions fail over to the next node service.</li>
+  <li><span class="lead">Operations:</span> monitoring on <b>Prometheus</b>, <b>Loki</b> and <b>Grafana</b> with <b>PagerDuty</b> escalation (Cloud Monitoring as the interim), on-call rotation; ETL into <b>BigQuery</b>; cold-wallet auth APIs (AWS Lambda + CloudHSM), <b>React Native</b> wallet home screen and internal <b>React</b> consoles.</li>
 </ul>
 
 <div class="role"><b>ElandFintech — Full Stack Engineer / Cloud Architect</b><span>Feb 2019 – Mar 2020</span></div>
