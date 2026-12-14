@@ -101,10 +101,13 @@
 
 <div class="role"><b>ewe technology — Technical Consultant (Contract)</b><span>May 2023 – Oct 2024</span></div>
 <ul>
-  <li>Architected a fault-tolerant DCA execution system (<b>Python</b> on GCP Cloud Functions, Cloud Scheduler-triggered), cutting average user transaction fees ~15% through gas and timing optimization; built real-time on-chain event listeners, subgraph optimization (The Graph) and Solidity integration, with an MEV flashbot POC (Uniswap v2 / PancakeSwap).</li>
+  <li><span class="lead">Scope:</span> contract technical consultant on a DeFi pool-investment product: users deposit into pools that on-chain strategies manage on Arbitrum and BNB Chain. Wrote the Python execution engine and the wallet and TantoRefi back-end services.</li>
+  <li><span class="lead">Execution engine:</span> architected the fault-tolerant execution system behind the product's DCA plans (<b>Python</b> on GCP Cloud Functions, Cloud Scheduler-triggered): hourly rescale and daily earn runs call the product's own controller and strategy contracts, which manage Uniswap v3 / PancakeSwap liquidity positions; the operator key stays in KMS and signs there; execution records block duplicate runs. Cut average user transaction fees ~15% through gas and timing optimization.</li>
+  <li><span class="lead">Back-end services:</span> two Firebase Functions services (<b>Node.js</b>, Express, Sequelize on Cloud SQL MySQL): account, auth, pool, role and announcement APIs, wallet sign-in with SIWE + JWT, secrets in Secret Manager; Jest and end-to-end tests, CI/CD on GitHub Actions.</li>
+  <li><span class="lead">On-chain data and research:</span> real-time on-chain event listeners, subgraph optimization (The Graph) and Solidity integration; an MEV flashbot POC (Uniswap v2 / PancakeSwap).</li>
 </ul>
 
-<div class="role"><b>Coolbitx — Senior Blockchain Developer</b><span>Mar 2020 – Mar 2023</span></div>
+<div class="role pb"><b>Coolbitx — Senior Blockchain Developer</b><span>Mar 2020 – Mar 2023</span></div>
 <ul>
   <li><span class="lead">Scope:</span> led a 4-engineer team migrating the multi-chain API platform behind the hardware-wallet app from SOA to microservices. Designed the service split (each chain node that could be containerized became its own service), the monitoring architecture and the alert rules; built the BTC, BCH and Omni routes and the failover logic of the <b>Go/Gin</b> API proxy, most of the <b>GraphQL</b> endpoint's transaction submission, and the contract-event listener; colleagues built the other chains' APIs and the Prometheus/Grafana deployment.</li>
   <li><span class="lead">Platform:</span> API proxy and per-chain node services containerized on GKE and Cloud Run, <b>gRPC</b> between services, Terraform IaC; BTC, BCH, LTC, XRP, TRON, Cosmos and Polkadot on self-hosted nodes, other chains via third-party node APIs; about 3,000 daily active wallet users.</li>
