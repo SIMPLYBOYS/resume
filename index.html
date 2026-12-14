@@ -107,7 +107,7 @@
   <li><span class="lead">On-chain data and research:</span> real-time on-chain event listeners, subgraph optimization (The Graph) and Solidity integration; an MEV flashbot POC (Uniswap v2 / PancakeSwap).</li>
 </ul>
 
-<div class="role pb"><b>Coolbitx — Senior Blockchain Developer</b><span>Mar 2020 – Mar 2023</span></div>
+<div class="role"><b>Coolbitx — Senior Blockchain Developer</b><span>Mar 2020 – Mar 2023</span></div>
 <ul>
   <li><span class="lead">Scope:</span> led a 4-engineer team migrating the multi-chain API platform behind the hardware-wallet app from SOA to microservices. Designed the service split (each chain node that could be containerized became its own service), the monitoring architecture and the alert rules; built the BTC, BCH and Omni routes and the failover logic of the <b>Go/Gin</b> API proxy, most of the <b>GraphQL</b> endpoint's transaction submission, and the contract-event listener; colleagues built the other chains' APIs and the Prometheus/Grafana deployment.</li>
   <li><span class="lead">Platform:</span> API proxy and per-chain node services containerized on GKE and Cloud Run, <b>gRPC</b> between services, Terraform IaC; BTC, BCH, LTC, XRP, TRON, Cosmos and Polkadot on self-hosted nodes, other chains via third-party node APIs; about 3,000 daily active wallet users.</li>
@@ -118,7 +118,10 @@
 
 <div class="role"><b>ElandFintech — Full Stack Engineer / Cloud Architect</b><span>Feb 2019 – Mar 2020</span></div>
 <ul>
-  <li>Geth-based Layer-1 private chain and Stellar anchor service for an STO token-exchange product; payment gateway PoC; high-throughput Stellar transaction channel (AWS Lambda + SQS); Kafka in production.</li>
+  <li><span class="lead">Scope:</span> led two engineers on an STO (security token) exchange product, first on a Geth-based Layer-1 private chain, then on Stellar.</li>
+  <li><span class="lead">Transaction channel:</span> main author of a serverless service (<b>Node.js</b>, AWS Lambda + SQS) for high-throughput Stellar payments: it groups payments into multi-operation transactions and submits them through a pool of channel accounts, one FIFO queue per channel, because Stellar orders transactions by a sequence number per account.</li>
+  <li><span class="lead">Chain and anchor:</span> modified the Geth client's transaction processing and RPC so one transaction can cover several accounts; set up the Stellar anchor service (bridge, compliance and federation servers) with asset-issuance and trustline flows.</li>
+  <li><span class="lead">Also:</span> payment gateway PoC; Kafka in production.</li>
 </ul>
 
 <div class="role"><b>Bincentive — Full Stack Engineer</b><span>Sep 2018 – Feb 2019</span></div>
