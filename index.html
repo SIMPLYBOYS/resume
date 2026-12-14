@@ -118,15 +118,17 @@
 
 <div class="role"><b>ElandFintech — Full Stack Engineer / Cloud Architect</b><span>Feb 2019 – Mar 2020</span></div>
 <ul>
-  <li><span class="lead">Scope:</span> led two engineers on an STO (security token) exchange product, first on a Geth-based Layer-1 private chain, then on Stellar.</li>
+  <li><span class="lead">Scope:</span> led two engineers on an STO (security token) exchange product, first on a Geth-based private chain, then on Stellar.</li>
   <li><span class="lead">Transaction channel:</span> main author of a serverless service (<b>Node.js</b>, AWS Lambda + SQS) for high-throughput Stellar payments: it groups payments into multi-operation transactions and submits them through a pool of channel accounts, one FIFO queue per channel, because Stellar orders transactions by a sequence number per account.</li>
-  <li><span class="lead">Chain and anchor:</span> modified the Geth client's transaction processing and RPC so one transaction can cover several accounts; set up the Stellar anchor service (bridge, compliance and federation servers) with asset-issuance and trustline flows.</li>
+  <li><span class="lead">Chain and anchor:</span> modified the Geth client's transaction processing and RPC so one transaction can cover several accounts; set up the Stellar anchor (bridge, compliance, federation servers) and asset issuance.</li>
   <li><span class="lead">Also:</span> payment gateway PoC; Kafka in production.</li>
 </ul>
 
 <div class="role"><b>Bincentive — Full Stack Engineer</b><span>Sep 2018 – Feb 2019</span></div>
 <ul>
-  <li>Built a multi-exchange trading gateway (<b>Node.js</b>, ccxt, PostgreSQL, Redis) and the <b>Vue.js</b> front end that consumed it: market-data aggregation and order routing, real-time quotes pushed over WebSocket, pre-submit balance / parameter / duplicate-order checks and fill-status write-back after. <b>Go</b> carried the high-throughput read path.</li>
+  <li><span class="lead">Scope:</span> full-stack engineer on a copy-trading platform that runs strategies on users' own exchange accounts; built trader-facing APIs and parts of the trader and investor web apps, alongside the colleagues who built order execution.</li>
+  <li><span class="lead">Gateway APIs:</span> strategy list and status, order history and order detail, exchange API-key listing and strategy termination in the <b>Node.js</b> trading gateway (Express, PostgreSQL), with schema migrations, Swagger docs and S3 signed URLs.</li>
+  <li><span class="lead">Web apps:</span> <b>Vue.js</b> dashboard of running strategies, strategy management, multi-level KYC verification and Highcharts views for traders; the KYC flow for investors.</li>
 </ul>
 
 <div class="role"><b>Wistron ITS — Full Stack Engineer</b><span>Mar 2017 – Sep 2018</span></div>
