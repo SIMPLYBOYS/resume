@@ -82,7 +82,7 @@
 <ul>
   <li><span class="lead">AI Systems:</span> multi-agent orchestration, Agentic RAG, Text2SQL, document pipelines (AWS Bedrock + SageMaker), autonomous ReAct loops with HITL and sandboxed execution, MCP and tool/API integration</li>
   <li><span class="lead">Backend &amp; Data:</span> Python (FastAPI), TypeScript/Node.js (NestJS), Golang; REST, gRPC, WebSocket and SSE streaming APIs; PostgreSQL and vector DB — schema design, sharding, index optimization; async, event-driven ingestion at scale (Kubernetes + Pub/Sub, EventBridge, SQS) and OLAP preprocessing</li>
-  <li><span class="lead">Full-Stack:</span> React and Vue.js front ends with the APIs behind them — operations consoles, trading UI, streaming chat and dashboards</li>
+  <li><span class="lead">Full-Stack:</span> React and Vue.js front ends and their APIs — operations consoles, trading UI, streaming chat and dashboards</li>
   <li><span class="lead">Cloud &amp; Operations:</span> AWS, GCP, Kubernetes, Terraform; OpenTelemetry, Jaeger, Prometheus, Grafana, Loki, PagerDuty; CI/CD and infrastructure as code; multi-tenant isolation</li>
 </ul>
 
@@ -91,11 +91,12 @@
 <div class="role"><b>FIO — Senior Software Engineer</b><span>Nov 2024 – Feb 2026 · Remote</span></div>
 <ul>
   <li><span class="lead">Scope:</span> architecture owner on a 3-engineer team building a B2B carbon-credit due-diligence platform for a development-bank client. Designed the multi-agent workflow, the database schema and all Terraform IaC; wrote the document pipeline, the Text2SQL query layer and the streaming chat interface (<b>Vue</b> + <b>TypeScript</b>, SSE) end to end; two teammates built the other front-end pages and back-end APIs.</li>
-  <li><span class="lead">Why and result:</span> built to make high-quality carbon projects transparent and faster to recommend. One full project assessment went from 4–6 hours of expert review to under 10 minutes; about 2,000 carbon-project analyses run on the platform.</li>
+  <li><span class="lead">Why and result:</span> built to make high-quality carbon projects transparent and faster to recommend. One full project assessment went from 4–6 hours of expert review to under 10 minutes; about 2,000 carbon-project analyses run.</li>
   <li><span class="lead">Multi-agent pipeline:</span> a document pipeline (<b>SageMaker</b> + Docling) parses project design documents and monitoring reports; 4 LLM extraction modules feed an 8-agent parallel risk-assessment layer and a synthesis stage that produces the final report, on <b>AWS Bedrock</b> (Claude Sonnet).</li>
   <li><span class="lead">Retrieval:</span> Agentic RAG with multi-step reasoning over unstructured project documents (Docling, FAISS).</li>
   <li><span class="lead">Guardrails before execution:</span> the natural-language query layer narrows 40+ tables to 3–6 without a model call, and every generated SQL statement passes deterministic gates before it runs (read-only, syntax-tree parse, table allow-list, injection patterns, tenant isolation, forced LIMIT); two <b>MCP</b> servers in production (back-office database for this layer; Verra / Gold Standard registry lookups).</li>
   <li><span class="lead">Reliability:</span> a structural validator per module, per-agent confidence emitted with results, and a tiered failure policy (fail fast / degrade / continue); the pipeline runs as an EventBridge workflow, so a failed stage retries and resumes where it stopped; agent runs and MCP tool calls traced in <b>Langfuse</b> with user and tenant.</li>
+  <li><span class="lead">Provenance design (not shipped):</span> designed a <b>W3C DID / Verifiable Credentials</b> layer that signs the source records behind AI answers, so a client could check where an answer came from and whether the record had been altered.</li>
   <li><span class="lead">Services:</span> multi-tenant <b>NestJS</b> backend (workspace in the JWT, enforced by a guard; RDS MySQL) on EC2; <b>Python / FastAPI</b> document pipeline on ECS Fargate (EventBridge, SQS, Lambda, S3).</li>
 </ul>
 
@@ -133,8 +134,8 @@
 
 <div class="role"><b>Wistron ITS — Full Stack Engineer</b><span>Mar 2017 – Sep 2018</span></div>
 <ul>
-  <li>Built a bank form-recognition pipeline (<b>Python/Flask</b> on Docker Swarm) — in-house segmentation and text-recognition models over credit-card and business application forms, routing low-confidence fields to human review.</li>
-  <li>Built an enterprise <b>conversational assistant</b> end to end (<b>Vue.js</b>, <b>ELK</b>, <b>RabbitMQ</b>): the chat UI, the dialog flow and its retrieval layer, indexed on Chinese word segmentation.</li>
+  <li><span class="lead">Form recognition:</span> built the pipeline around the team's segmentation and text-recognition models for a bank's credit-card and business application forms (<b>Python/Flask</b> on Docker Swarm, MySQL): scanned batches in, high-confidence fields stored directly, low-confidence fields sent to human review.</li>
+  <li><span class="lead">Customer-service assistant:</span> built the chat UI (<b>Vue.js</b>), the dialog flow and the <b>ELK</b> retrieval layer over Chinese word-segmented indexes; questions it could not answer went through <b>RabbitMQ</b> to human agents. After launch, tuned the event flow, mainly queue backlogs.</li>
 </ul>
 
 <div class="role"><b>EcrowdMedia (Readmoo) · Shuttle · Inventec — Earlier roles</b><span>2008 – 2016</span></div>
